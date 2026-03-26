@@ -1,0 +1,59 @@
+services:
+  node1:
+    build: .
+    container_name: node1
+    hostname: node1
+    ports:
+      - "8001:8000"
+    networks:
+      raftnet:
+        aliases:
+          - node1
+
+  node2:
+    build: .
+    container_name: node2
+    hostname: node2
+    ports:
+      - "8002:8000"
+    networks:
+      raftnet:
+        aliases:
+          - node2
+
+  node3:
+    build: .
+    container_name: node3
+    hostname: node3
+    ports:
+      - "8003:8000"
+    networks:
+      raftnet:
+        aliases:
+          - node3
+
+  node4:
+    build: .
+    container_name: node4
+    hostname: node4
+    ports:
+      - "8004:8000"
+    networks:
+      raftnet:
+        aliases:
+          - node4
+
+  node5:
+    build: .
+    container_name: node5
+    hostname: node5
+    ports:
+      - "8005:8000"
+    networks:
+      raftnet:
+        aliases:
+          - node5
+
+networks:
+  raftnet:
+    driver: bridge
